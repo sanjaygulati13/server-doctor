@@ -1,0 +1,25 @@
+[Unit]
+Description=doctor: watches for crashes and reports their root cause
+After=network.target
+# Never stop trying to restart it.
+StartLimitIntervalSec=0
+
+[Service]
+Type=notify
+NotifyAccess=main
+WorkingDirectory=@APP_DIR@
+EnvironmentFile=-@APP_DIR@/.env
+ExecStart=/usr/bin/python3 -u -m doctor.watch
+Restart=always
+RestartSec=10
+# The watcher says "alive" every 30 s while its readers run; silence for 2 minutes
+# (a hang, a dead reader) makes systemd restart it.
+WatchdogSec=120
+# Small and polite: it must never be the reason the machine runs short.
+# The analysis runs in a child process inside the same limit.
+MemoryMax=768M
+Nice=10
+IOSchedulingClass=idle
+
+[Install]
+WantedBy=default.target

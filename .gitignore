@@ -1,0 +1,7 @@
+data/
+.env
+__pycache__/
+.pytest_cache/
+# Your real machine notes: they describe your network and services.
+MACHINE.md
+.ruff_cache/
